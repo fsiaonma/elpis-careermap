@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="dark">
+	<title>职途 - 职业发展沙盘演练</title>
+	<link rel="icon" type="image/svg+xml" href="site/icon.svg">
+	<meta name="description" content="职途 Careermap：说出你的处境和纠结的事，在 2.5D 沙盘上一步一步推演职业选择，走一条路，再回头走另一条。基于 Elpis。">
+	<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+	<header class="bar">
+		<a class="brand" href="./"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#34d399"/><g fill="none" stroke="#052e1c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5.2v2.8M16 13.6v3.8M16 23v3.8M12.2 26.8h7.6"/><path d="M21.4 17.4h-9.8l-3.4 2.8 3.4 2.8h9.8z"/></g><path d="M10.6 8h9.8l3.4 2.8-3.4 2.8h-9.8z" fill="#052e1c" stroke="#052e1c" stroke-width="2.3" stroke-linejoin="round"/></svg><span data-l="zh">职途 Careermap</span><span data-l="en">Careermap</span></a>
+		<span class="sp"></span>
+		<nav class="nav">
+			<a class="on" href="./"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
+			<a href="#features"><span data-l="en">Features</span><span data-l="zh">核心能力</span></a>
+			<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a>
+			<a class="keep" href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a>
+			<a class="keep" href="https://github.com/fsiaonma/elpis-careermap" rel="noopener noreferrer">GitHub</a>
+			<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
+		</nav>
+		<div class="seg" role="group" aria-label="Language / 语言"><button type="button" data-set="en">EN</button><button type="button" data-set="zh">中文</button></div>
+	</header>
+
+	<main class="wrap">
+		<section class="hero">
+			<svg class="fork" viewBox="0 0 520 420" aria-hidden="true">
+				<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+					<path class="fork-ghost" d="M40 330 150 275 240 320 330 275"/>
+					<path class="fork-ghost" d="M150 275 240 230 330 185 400 220"/>
+					<path class="fork-ghost" d="M240 230 300 140 380 100"/>
+					<path class="fork-line" d="M40 330 150 275 240 230 330 185 420 140 480 70"/>
+				</g>
+				<g class="fork-dots">
+					<circle cx="330" cy="275" r="5"/><circle cx="400" cy="220" r="5"/><circle cx="380" cy="100" r="5"/><circle cx="240" cy="320" r="5"/>
+				</g>
+				<g class="fork-stops">
+					<circle cx="40" cy="330" r="7"/><circle cx="150" cy="275" r="7"/><circle cx="240" cy="230" r="7"/><circle cx="330" cy="185" r="7"/><circle cx="420" cy="140" r="7"/>
+				</g>
+				<circle class="fork-walker" r="6"><animateMotion dur="9s" repeatCount="indefinite" path="M40 330 150 275 240 230 330 185 420 140 480 70" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>
+			</svg>
+			<div class="hero-text">
+				<p class="eyebrow"><i></i><span data-l="en">Open source · Built on Elpis</span><span data-l="zh">开源 · 基于 Elpis</span></p>
+				<h1>
+					<span data-l="en">Careermap - <em>A sandbox for rehearsing career moves</em></span>
+					<span data-l="zh">职途 - <em>职业发展沙盘演练</em></span>
+				</h1>
+				<p class="lead">
+					<span data-l="en">Say where you are and what you are torn about. A 2.5D sandbox grows the choices in front of you; pick one and walk into the kind of life it leads to, say whether you can live with it, then see what comes next. Go back any time and walk another path. The interface is in Chinese.</span><span data-l="zh">说出你的处境和纠结的事，沙盘长出你眼前的几个选择。选一个，走进它带来的日子，说一句能不能接受，再看后面的路。随时可以回头，换一条路再走一遍。</span>
+				</p>
+				<div class="actions">
+					<a class="btn btn-main" href="demo/"><span data-l="en">Try live demo</span><span data-l="zh">在线体验</span> <b>→</b></a>
+					<a class="btn" href="demo/?tour=1"><span data-l="en">Watch it play</span><span data-l="zh">看自动演示</span></a>
+					<a class="btn" href="#start"><span data-l="en">Get started</span><span data-l="zh">快速开始</span></a>
+					<a class="btn" href="https://github.com/fsiaonma/elpis-careermap" rel="noopener noreferrer">GitHub</a>
+				</div>
+				<div class="install">
+					<code><em>$</em> git clone https://github.com/fsiaonma/elpis-careermap.git &amp;&amp; cd elpis-careermap &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; npm start</code>
+					<button type="button" data-copy="git clone https://github.com/fsiaonma/elpis-careermap.git && cd elpis-careermap && npm install && npm run build && npm start"><span data-l="en">Copy</span><span data-l="zh">复制</span></button>
+				</div>
+			</div>
+
+			<figure class="shot">
+				<a href="demo/" aria-label="打开职途在线体验">
+					<div class="shot-bar"><i></i><i></i><i></i><span>fsiaonma.github.io/elpis-careermap/demo/</span></div>
+					<img src="screenshots/sandbox.jpg" width="2880" height="1800" alt="职途界面：左边是对话，中间是 2.5D 沙盘上的建筑和小人，顶部是七个维度的状态，右边是当前节点的详情" decoding="async">
+				</a>
+			</figure>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Principles</span><span data-l="zh">三条原则</span></p>
+				<h2><span data-l="en">A rehearsal, not a forecast.</span><span data-l="zh">这是推演，不是预测。</span></h2>
+				<p>
+					<span data-l="en">Careermap helps you think a choice through. It does not tell you what will happen, and the interface says so on every screen.</span><span data-l="zh">职途帮你把一个选择想清楚，不告诉你会发生什么。这句话固定写在界面上。</span>
+				</p>
+			</div>
+			<div class="promises">
+				<article class="promise">
+					<b>01</b>
+					<h3><span data-l="en">Every path shows what you give up</span><span data-l="zh">每条路都写清得到什么、放弃什么</span></h3>
+					<p>
+						<span data-l="en">A choice that lists only upsides is rejected by the program and sent back to be rewritten. <strong>The seven dimensions cannot all go up.</strong></span><span data-l="zh">只写好处的选择会被程序拒绝，退回重写。<strong>七个维度不能全升。</strong></span>
+					</p>
+				</article>
+				<article class="promise">
+					<b>02</b>
+					<h3><span data-l="en">No made-up numbers</span><span data-l="zh">不编数字</span></h3>
+					<p>
+						<span data-l="en">No salary figures, percentages or success odds. Numbers you stated yourself can be quoted back as they are. Each node is tagged with where it came from:</span><span data-l="zh">不给薪资数字、百分比和成功概率；你自己说过的数字可以原样引用。每个节点都带一个依据标签：</span>
+					</p>
+					<div class="badges">
+						<span class="badge" style="--c:#38bdf8"><i></i><span data-l="en">you said</span><span data-l="zh">你说的</span></span>
+						<span class="badge" style="--c:#9ca3af"><i></i><span data-l="en">inferred</span><span data-l="zh">推演</span></span>
+					</div>
+				</article>
+				<article class="promise">
+					<b>03</b>
+					<h3><span data-l="en">You are more than a job title</span><span data-l="zh">把人当成完整的人</span></h3>
+					<p>
+						<span data-l="en">Family, health, time and what you said must not change are weighed next to income and growth. What you did not tell it is written as "if you…", never as fact.</span><span data-l="zh">家庭、身体、时间、你说不能动的事，和收入、成长放在一起看。你没说过的个人情况不当成事实，只写成「如果你……」。</span>
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="features">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Capabilities</span><span data-l="zh">核心能力</span></p>
+				<h2><span data-l="en">From one sentence to a map of parallel worlds</span><span data-l="zh">从一两句话，到一座平行世界的沙盘</span></h2>
+				<p>
+					<span data-l="en">Everything happens on one screen: the conversation on the left, the sandbox in the middle, the node you are looking at on the right.</span><span data-l="zh">所有操作都在一屏里：左边是对话，中间是沙盘，右边是你正在看的那个节点。</span>
+				</p>
+			</div>
+			<div class="chapters">
+				<article class="chapter" style="--c:#34d399"><small><i></i>01</small><h3><span data-l="en">Start with a sentence or two</span><span data-l="zh">一两句话开场</span></h3><p><span data-l="en">If that is enough, the map grows right away. If one or two things are missing, it asks one at a time and you answer with a click. What you skip is assumed, listed, and can be corrected later.</span><span data-l="zh">信息够就直接出图；只差一两件，一次问一件，点一下选项就算回答。没说的先按假设走，出图后逐条标出来，点一条就能纠正。</span></p></article>
+				<article class="chapter" style="--c:#38bdf8"><small><i></i>02</small><h3><span data-l="en">The map grows your options</span><span data-l="zh">沙盘长出你眼前的路</span></h3><p><span data-l="en">Ask about two offers and the map shows what follows each. Ask about moving home and it shows leaving and staying. Nothing is drawn from a fixed job library.</span><span data-l="zh">问的是 offer，长出来的就是每个 offer 之后的发展；问的是要不要回老家，长出来的就是去和留。图上画什么不是写死的，没有预先录入的岗位库。</span></p></article>
+				<article class="chapter" style="--c:#f59e0b"><small><i></i>03</small><h3><span data-l="en">Look before you walk</span><span data-l="zh">先看，再走</span></h3><p><span data-l="en">Click a building to read what it means: what you gain, what you give up, what you may not have thought of, what you still lack. The little figure only walks when you say so.</span><span data-l="zh">点一座建筑，先看它意味着什么：得到什么、放弃什么、你可能没想到的事、去这里还缺什么。点了「前往这里」，小人才走过去。</span></p></article>
+				<article class="chapter" style="--c:#fb7185"><small><i></i>04</small><h3><span data-l="en">Walk into the life it leads to</span><span data-l="zh">走进这样的日子</span></h3><p><span data-l="en">Each choice leads to a few kinds of life, written as one concrete moment, with seven dimensions rising or falling against where you started. Say acceptable, a stretch, or no, and the next choices appear.</span><span data-l="zh">每个选择后面是几种可能的日子，写成一个具体的时刻；收入、成长、稳定、生活、时间、家庭、身体七个维度和出发时相比是升是降。说一句能接受、有点勉强还是不行，后面的选择才出现。</span></p></article>
+				<article class="chapter" style="--c:#a78bfa"><small><i></i>05</small><h3><span data-l="en">Go back, take the other path</span><span data-l="zh">回头，走另一条</span></h3><p><span data-l="en">Open any earlier node and return to it. The lines you walked stay on the map; the worlds you did not take fade but remain.</span><span data-l="zh">随时点开前面的节点，回到那里改走另一条路。走过的线都留在沙盘上，没走的平行世界变淡。</span></p></article>
+				<article class="chapter" style="--c:#4ade80"><small><i></i>06</small><h3><span data-l="en">The conversation stays open</span><span data-l="zh">对话框一直可用</span></h3><p><span data-l="en">Ask it to assess a step, add a path of your own, or correct an assumption and the unwalked paths are redrawn. After a few reactions it can describe what your choices say about you.</span><span data-l="zh">走到哪一步都可以让它评估这一步、加一条自己的路，或者纠正一条假设，没走过的路会重画。表过几次态之后，还能看它依据你的反应写的画像。</span></p></article>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">How it works</span><span data-l="zh">它怎么工作</span></p>
+				<h2><span data-l="en">The model writes the content. The program keeps the rules.</span><span data-l="zh">模型负责写内容，规则由程序管</span></h2>
+			</div>
+			<div class="steps">
+				<article class="step"><h3><span data-l="en">Sort out your situation</span><span data-l="zh">整理处境</span></h3><p><span data-l="en">The host agent turns the conversation into a brief: facts, assumptions, what you care about, what must not change.</span><span data-l="zh">主持人 Agent 把对话整理成处境：事实、假设、你在意的事、不能动的事。</span></p></article>
+				<article class="step"><h3><span data-l="en">Write the choices</span><span data-l="zh">写选择</span></h3><p><span data-l="en">A second agent writes the options at the point where you stand, each with gains and costs.</span><span data-l="zh">第二个 Agent 写出你站的这个位置上能选的几条路，每条都带得与失。</span></p></article>
+				<article class="step"><h3><span data-l="en">Write the lives</span><span data-l="zh">写日子</span></h3><p><span data-l="en">A third agent writes the kinds of life a choice may lead to, and what changes in each.</span><span data-l="zh">第三个 Agent 写这个选择之后可能过上的几种日子，以及每种日子里变了什么。</span></p></article>
+				<article class="step"><h3><span data-l="en">Check</span><span data-l="zh">校验</span></h3><p><span data-l="en">Counts, trade-offs, invented figures and odds are checked by code. Failures go back to be rewritten, up to twice.</span><span data-l="zh">数量、得与失、编造的数字和概率用语都由代码检查，不合格退回重写，最多两次。</span></p></article>
+				<article class="step"><h3><span data-l="en">Apply the rules</span><span data-l="zh">按规则落到沙盘</span></h3><p><span data-l="en">How dimensions add up, where nodes sit, when an outside event happens and when a limit is crossed are all decided by pure functions.</span><span data-l="zh">各个维度怎么累计、节点摆在哪里、哪里发生一件外面来的事、有没有越过你说的红线，都由不调用模型的纯函数决定。</span></p></article>
+			</div>
+		</section>
+
+		<section class="section" id="start">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Get started</span><span data-l="zh">快速开始</span></p>
+				<h2><span data-l="en">It needs a model key to run a rehearsal</span><span data-l="zh">要推演，得先接入模型</span></h2>
+				<p>
+					<span data-l="en">Requires Node.js 20 or later. Everything on the map is generated by the model, so without a key the page opens and shared maps can be viewed, but a new rehearsal cannot start.</span><span data-l="zh">需要 Node.js 20 以上。沙盘上的内容全部由模型生成，所以不配置 Key 时页面能打开、也能看别人分享的沙盘，但不能开始新的推演。</span>
+				</p>
+			</div>
+			<div class="start">
+				<article class="panel">
+					<h3><span data-l="en">Run locally</span><span data-l="zh">本地启动</span></h3>
+					<div class="term"><pre>git clone https://github.com/fsiaonma/elpis-careermap.git
+cd elpis-careermap &amp;&amp; npm install
+cp config/config.local.example.js config/config.local.js
+
+npm run build &amp;&amp; npm start
+<span data-l="en"><span># open http://localhost:8033</span></span><span data-l="zh"><span># 打开 http://localhost:8033</span></span></pre></div>
+					<p>
+						<span data-l="en"><code>npm run dev</code> reloads on change. <code>npm run test:world</code> runs the assertions for the world rules, layout and validation without a model.</span><span data-l="zh"><code>npm run dev</code> 是开发模式，前后端改动自动生效。<code>npm run test:world</code> 跑世界规则、布局和内容校验的断言，不需要模型。</span>
+					</p>
+				</article>
+				<article class="panel">
+					<h3><span data-l="en">Connect a model</span><span data-l="zh">接入模型</span></h3>
+					<div class="term"><pre><span data-l="en"><span># config/config.local.js: fill in apiKey, or use env vars</span></span><span data-l="zh"><span># 在 config/config.local.js 里填 apiKey，或者用环境变量</span></span>
+<em>LLM_API_KEY</em>=sk-...
+<em>LLM_BASE_URL</em>=https://dashscope.aliyuncs.com/compatible-mode/v1
+<em>LLM_MODEL</em>=deepseek-v4.1-flash</pre></div>
+					<p>
+						<span data-l="en">The default is <code>deepseek-v4.1-flash</code> on DashScope. Any OpenAI-compatible endpoint that supports tool calling works.</span><span data-l="zh">默认用百炼（DashScope）上的 <code>deepseek-v4.1-flash</code>。任何 OpenAI 兼容、支持工具调用的接口都可以。</span>
+					</p>
+				</article>
+			</div>
+			<dl class="facts">
+				<div>
+					<dt><span data-l="en">Waiting and model calls</span><span data-l="zh">等待和调用次数</span></dt>
+					<dd>
+						<span data-l="en">With the default model a batch of nodes takes about 20–30 seconds. To keep the next step instant, the paths behind each option in front of you are generated ahead of time, so one step usually costs 2–4 model calls. Set <code>CAREERMAP_PREFETCH=none</code> to save calls and wait on every step instead.</span><span data-l="zh">用默认模型，生成一批节点大约要二三十秒。为了让下一步点下去不用等，小人站到一个节点上时会预先生成眼前每个选择后面的路，所以每走一步通常调用 2 到 4 次模型。想省调用次数，设 <code>CAREERMAP_PREFETCH=none</code>，代价是每一步都要等。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">What the live demo is</span><span data-l="zh">在线体验说明</span></dt>
+					<dd>
+						<span data-l="en">The <a href="demo/">live demo</a> is the same frontend as static files, with no backend and no model. The content comes from 3 situations rehearsed ahead of time with the real model (deepseek-v4.1-flash); in each, three lines were walked (two of them to the end), every choice on them can be entered, and the first two rounds are filled in more widely. How the figure moves, when nodes appear and what a reaction triggers run the same rule code as the server, in your browser. Text you type is not read by any model, and nodes beyond the recording are marked as the end of the sample.</span><span data-l="zh"><a href="demo/">在线体验</a>是同一套前端的纯静态版本，没有后端，也没有接模型。内容来自 3 个事先用真实模型（deepseek-v4.1-flash）推演并录下来的处境，每个处境录了三条线（其中两条走到头），线上的每个选择都点得进去，开头两轮另外补得更全。小人怎么走、节点什么时候露面、表态之后触发什么，用的是和后端同一份规则代码，在浏览器里实时计算。你输入的话没有模型读；录制范围之外的节点会标明「示例数据只录到这里」。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">Sharing</span><span data-l="zh">分享</span></dt>
+					<dd>
+						<span data-l="en">The <code>?id=</code> in the address bar is your world; refreshing keeps it. "Copy share link" gives a read-only link with a separate id: it shows the map only, without your conversation, facts, limits or reactions.</span><span data-l="zh">地址栏里的 <code>?id=</code> 就是这个世界，刷新不会丢。「复制分享链接」给出的是另一个编号的只读链接：只有图，看不到你的对话、你说的事实和不能动的事、你的表态和画像。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">Out of scope</span><span data-l="zh">不做</span></dt>
+					<dd>
+						<span data-l="en">Résumé upload, accounts, a mobile layout, and several people editing one world. The conversation prompts are written for programmers and related roles. Job links only open a search on Boss Zhipin; nothing is scraped.</span><span data-l="zh">上传简历、登录、手机端适配、多人同时编辑一个世界。目前的对话引导面向程序员及相关岗位。Boss 直聘只生成搜索链接，不抓取也不调用它的接口。</span>
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Live demo</span><span data-l="zh">在线体验</span></p>
+				<h2><span data-l="en">Try it in your browser</span><span data-l="zh">在浏览器里直接上手</span></h2>
+				<p>
+					<span data-l="en">No install, no account, no key. The demo replays a recorded opening conversation and grows the map; from there you walk it yourself, or press "auto play" and watch the figure walk a whole line.</span><span data-l="zh">不用安装，不用账号，不用 Key。进去先回放一段录好的开场对话并长出沙盘，之后自己点着走；也可以点顶部的「自动演示」，看小人把一条线走到头。</span>
+				</p>
+			</div>
+			<div class="previews">
+				<a class="preview" href="demo/?example=layoff">
+					<div class="preview-media"><img src="screenshots/scene.jpg" width="2880" height="1800" alt="刚被裁的示例：小人走进一种日子，右边是下一个选择的得到与放弃" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>01 · <span data-l="en">Walk</span><span data-l="zh">自己走</span></small>
+						<h3><span data-l="en">Just laid off: where next</span><span data-l="zh">刚被裁，往哪走</span></h3>
+						<p><span data-l="en">A tester of 8 years with a mortgage. Open a building, read the trade-off, then decide whether to go.</span><span data-l="zh">测试 8 年、有房贷。点开一座建筑，看清得与失，再决定去不去。</span></p>
+						<span class="foot"><span data-l="en">Open this example →</span><span data-l="zh">打开这个示例 →</span></span>
+					</div>
+				</a>
+				<a class="preview" href="demo/?example=hometown&amp;tour=1">
+					<div class="preview-media"><img src="screenshots/line.jpg" width="2880" height="1800" alt="要不要回老家的示例：一条线走到头之后的整座沙盘，左边是依据表态写的画像" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>02 · <span data-l="en">Auto play</span><span data-l="zh">自动演示</span></small>
+						<h3><span data-l="en">Move back home or stay</span><span data-l="zh">要不要回老家</span></h3>
+						<p><span data-l="en">Watch the figure walk one line to the end, reacting along the way, and finish with the portrait the model wrote.</span><span data-l="zh">看小人把一条线走到头，一路表态，最后是模型依据这些表态写的画像。</span></p>
+						<span class="foot"><span data-l="en">Play this example →</span><span data-l="zh">播放这个示例 →</span></span>
+					</div>
+				</a>
+				<a class="preview" href="demo/?s=sdemo-offer">
+					<div class="preview-media"><img src="screenshots/worlds.jpg" width="2880" height="1800" alt="两个 offer 的示例：只读视图里的三条走过的线和周围没走的平行世界" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>03 · <span data-l="en">Parallel worlds</span><span data-l="zh">平行世界</span></small>
+						<h3><span data-l="en">Two offers, three lines walked</span><span data-l="zh">两个 offer，走过的三条线</span></h3>
+						<p><span data-l="en">The read-only share view of a recorded world: the three lines that were walked, and the paths not taken around them.</span><span data-l="zh">一个录好的世界的只读分享视图：走过的三条线，和周围没走的那些路。</span></p>
+						<span class="foot"><span data-l="en">Open this view →</span><span data-l="zh">打开这个视图 →</span></span>
+					</div>
+				</a>
+			</div>
+			<p class="more"><a class="btn btn-main" href="demo/"><span data-l="en">Launch live demo</span><span data-l="zh">进入在线体验</span> <b>→</b></a></p>
+		</section>
+
+		<section class="section">
+			<div class="band">
+				<div>
+					<h2><span data-l="en">Runs on Elpis</span><span data-l="zh">跑在 Elpis 上</span></h2>
+					<p>
+						<span data-l="en">Agents, skills, traces, module loading, the server and the frontend build come from the framework. Careermap is an application repository; Elpis is the NestJS + Vue framework underneath.</span><span data-l="zh">Agent、Skill、Trace、模块加载、服务启动和前端构建都来自框架本身。职途是一个业务仓库；Elpis 是它底层的 NestJS + Vue 框架。</span>
+					</p>
+				</div>
+				<a class="btn btn-main" href="https://fsiaonma.github.io/elpis/" rel="noopener noreferrer"><span data-l="en">About Elpis</span><span data-l="zh">了解 Elpis</span> <b>→</b></a>
+			</div>
+		</section>
+
+		<footer>
+			<p>
+				<a href="https://github.com/fsiaonma/elpis-careermap" rel="noopener noreferrer"><span data-l="en">Careermap</span><span data-l="zh">职途 Careermap</span></a> ·
+				<a href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a> ·
+				<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a> ·
+				<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
+			</p>
+		</footer>
+	</main>
+	<script src="site/site.js" defer></script>
+</body>
+</html>

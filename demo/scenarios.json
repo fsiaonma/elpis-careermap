@@ -1,0 +1,20 @@
+[
+  {
+    "id": "offer",
+    "label": "两个 offer 怎么选",
+    "opener": "我手上有两个 offer",
+    "keywords": ["offer", "Offer", "录用", "跳槽"]
+  },
+  {
+    "id": "hometown",
+    "label": "要不要回老家",
+    "opener": "我在纠结要不要回老家",
+    "keywords": ["老家", "回去", "回成都", "父母"]
+  },
+  {
+    "id": "layoff",
+    "label": "刚被裁，往哪走",
+    "opener": "我刚被裁",
+    "keywords": ["裁", "失业", "转方向", "转行"]
+  }
+]
