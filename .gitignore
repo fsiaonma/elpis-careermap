@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.elpis/
+logs/
+app/public/dist/
+config/config.local.js
+.DS_Store
+
+# 运行时保存的用户世界
+data/worlds/*.json
+data/maps/*.json
+
+# 改 v2 之前对 v1 的本地备份
+.backup/
+
+# 分享编号和世界编号的对应关系，运行时生成
+data/shares.json
