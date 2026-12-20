@@ -1,117 +1,199 @@
-<img src="docs/icon.svg" width="72" height="72" alt="Careermap icon">
+<div align="center">
+
+<img src="docs/site/icon.svg" width="72" height="72" alt="Careermap icon">
 
 # Careermap
 
-**Describe your situation and the decision you are stuck on, then play it out step by step on a 2.5D sandbox. Walk one road, go back, walk another, and compare the parallel worlds.**
+**A 2.5D sandbox for rehearsing career decisions. Say what you are torn about, walk one path, then go back and walk another.**
+
+[Website](https://fsiaonma.github.io/elpis-careermap/) · [Live Demo](https://fsiaonma.github.io/elpis-careermap/demo/) · [Quick Start](#quick-start) · [How It Works](#how-it-works)
 
 **English** · [简体中文](./README.zh-CN.md)
 
-[Website](https://fsiaonma.github.io/elpis-careermap/) · [Live demo](https://fsiaonma.github.io/elpis-careermap/demo/) (no install, no key; the content is a set of examples rehearsed ahead of time with the real model)
+<a href="https://fsiaonma.github.io/elpis-careermap/demo/"><img src="docs/screenshots/sandbox.jpg" alt="Careermap: the conversation on the left, the sandbox in the middle, the trade-off of the selected choice on the right" width="900"></a>
 
-<img src="docs/sandbox.png" alt="Careermap: should I leave Beijing for Chengdu, four roads after the first step" width="900">
+</div>
 
 ## Overview
 
-Careermap is a 2.5D career sandbox built on [Elpis](https://github.com/fsiaonma/elpis) (NestJS + Vue 3) and Three.js. The interface and the prompts are in Chinese, and the conversation is currently tuned for programmers and related roles.
+Careermap (职途) is a career sandbox built on [Elpis](https://github.com/fsiaonma/elpis) (NestJS + Vue 3) and Three.js.
 
-It plays like a small management sim:
+You describe your situation in a sentence or two: two offers, a layoff, whether to move back to your home town. The sandbox grows the choices in front of you. Pick one and it shows a few kinds of life that choice may lead to. Walk into one, say whether you can live with it, and the next choices appear. Every line you walk stays on the map, so you can return to any earlier point and take a different path.
 
-1. **Say what is going on in one or two sentences.** For example "backend engineer, 5 years, two offers: a big company and a startup". If that is enough, the map is generated straight away. If one or two things are missing, the model asks one question at a time and a tap on an option answers it. If a lot is missing, it shows an "as I understand you" card where every gap is pre-filled with its best guess and you tap to change what is wrong. You can skip at any time; whatever you did not say is assumed, listed after the map appears, and one tap on an assumption lets you correct it.
-2. **The sandbox grows the roads in front of you.** Ask about offers and you get what follows each offer. Ask about moving back to your home town and you get leaving and staying. What appears on the map is not fixed in advance.
-3. **Click a building to look at it first:** what you gain, what you give up, something you may not have thought of, every dimension compared with where you started, and what you still lack. Press "Go here" and only then does the walker move and the next set of choices grow.
-4. **Sometimes an event you do not control happens on the way** (a funding round, a reorganisation, the manager who backed you leaving, a family member falling ill). It appears as a piece of narration in the chat, with no popup and nothing blocking the map, and the roads after it are your possible responses.
-5. **Open any earlier node and press "Come back here" to take another road.** Every line you walked stays on the sandbox; the worlds you are not in are faded.
-6. **The chat is available the whole time.** At any step you can ask it to assess the choice you just made and it gives a reasoned opinion. You can add a road ("I also want to see what happens if I do a master's degree") or correct a fact ("actually I have no mortgage"), in which case the roads you have not walked are regenerated. It also speaks up on its own when the line you are walking does not match what you said you care about.
+> The application interface and the prompts are in Chinese. The conversation is currently tuned for programmers and related roles.
 
-Everything on screen has a meaning:
+## Why Careermap
 
-| On screen | Meaning |
-|---|---|
-| A building | A situation. Twelve looks: office, big-company campus, startup garage, studio, school, home, city landmark, hospital, station, public institution, construction site, crossroad |
-| A column towards the lower right | The step number. Further to the lower right is later in time |
-| Paved road / dirt road | An option you mentioned yourself / the model inferred it |
-| Milestones beside a road | How long the step takes; one stone is about half a year |
-| Fog behind a building | Not reached yet; what follows is still hidden |
-| Faded buildings and roads | The parallel worlds the walker is not in |
-| Diamond above a building | An event happened here; gold is good, red is bad |
-| Status bar | Where the walker is now: income, growth, stability, life, time, family, and body, compared with the starting point (five levels, no numbers), and how much time has passed |
-
-<img src="docs/worlds.png" alt="The whole sandbox after eight steps: one walked line and the parallel worlds around it" width="900">
-
-## Three rules
+Career advice tends to give one confident answer. Careermap is built to help you think a decision through instead, and it holds to four rules:
 
 | | |
 |---|---|
-| **This is a simulation, not a prediction** | The interface says so permanently. It helps you think a choice through and does not tell you what will happen. Events state that they may never happen. |
-| **Every road says what you gain and what you give up** | A node that only lists benefits is rejected by the program. The seven dimensions cannot all go up. |
-| **No invented numbers** | No salary figures, percentages or success probabilities. Numbers you stated yourself may be quoted as they are. Content that breaks this is rejected and the model has to rewrite it. Every node carries one of two basis tags: you said it, or inferred. |
-| **A whole person, not a job title** | The simulation looks beyond role and pay: family and partner, body, managers and colleagues, your relationship with AI, and whether a step can be undone. Personal circumstances you never mentioned are not stated as facts, only as "if you…". |
+| **A rehearsal, not a forecast** | The interface says so on every screen. It does not tell you what will happen, and anything it wrote itself is tagged as inferred. |
+| **Every path shows what you give up** | Each choice lists gains and costs. Each kind of life must contain at least one thing that got better and one that got worse. Content that breaks this is rejected by code and rewritten. |
+| **No invented numbers** | No salary figures, percentages or success odds. Numbers you stated yourself may be quoted back as they are. |
+| **A whole person, not a job title** | Family, body and time are tracked next to income, growth and stability. Personal circumstances you never mentioned are written as "if you…", never as fact. |
 
-The model writes the content. The program owns the rules: how many times it may ask, how many nodes per expansion, which node gets an event (decided by the world id and node id, so it does not change when you come back), how the dimensions accumulate, where nodes are placed, and whether the content is acceptable. Everything on the sandbox is generated live; there is no pre-entered role library and no admin.
+## Features
 
-## Quick start
+- **Conversational intake.** If one or two sentences are enough, the map is generated straight away. If something is missing, it asks one question at a time and a click on an option answers it. If a lot is missing, it shows an "as I understand you" card with its best guesses for you to correct. You can skip at any point.
+- **Assumptions are visible.** Whatever you did not say is assumed, listed after the map appears, and can be corrected with one click. Paths you have not walked are then redrawn.
+- **Choices, then lives.** A choice is a building. Behind it are two or three kinds of life, each written as one concrete moment with the things that changed. You react with *acceptable*, *a stretch* or *no* before the next choices appear.
+- **Seven dimensions, no numbers.** Income, growth, stability, life, time, family and body are shown on a five-level scale relative to where you started.
+- **Things you said must not change.** State a limit ("income cannot drop", "I cannot leave this city") and any life that crosses it is marked on the map.
+- **Events you do not control.** From the second round on, some choices lead to a life caused by something outside: a reorganisation, a funding round, a family matter.
+- **Parallel worlds.** Return to any earlier node and take another path. Walked lines stay; the worlds you are not in fade.
+- **The conversation stays open.** Ask it to assess a step, add a path of your own, or correct a fact. It also speaks up when your reactions and what you said you care about do not match.
+- **Portrait.** After three or more reactions it can describe what your reactions suggest, with every sentence pointing at the nodes it is based on.
+- **Read-only sharing and deletion.** A share link shows the map only, without your conversation, facts, limits or reactions. Deleting a world removes the saved file, the share link and the model traces.
 
-Requires Node.js 20 or later.
+## Live Demo
+
+**[fsiaonma.github.io/elpis-careermap/demo](https://fsiaonma.github.io/elpis-careermap/demo/)** requires no install, account or key.
+
+| [Just laid off: where next](https://fsiaonma.github.io/elpis-careermap/demo/?example=layoff) | [Move back home or stay](https://fsiaonma.github.io/elpis-careermap/demo/?example=hometown&tour=1) | [Two offers, three lines walked](https://fsiaonma.github.io/elpis-careermap/demo/?s=sdemo-offer) |
+|:---:|:---:|:---:|
+| [![Walk it yourself](docs/screenshots/scene.jpg)](https://fsiaonma.github.io/elpis-careermap/demo/?example=layoff) | [![Auto play to the end of a line](docs/screenshots/line.jpg)](https://fsiaonma.github.io/elpis-careermap/demo/?example=hometown&tour=1) | [![Read-only view of parallel worlds](docs/screenshots/worlds.jpg)](https://fsiaonma.github.io/elpis-careermap/demo/?s=sdemo-offer) |
+| Walk it yourself | Auto play one line to the end | Read-only view of the parallel worlds |
+
+The demo is the same frontend served as static files, with no backend and no model.
+
+- **Content** comes from three situations rehearsed ahead of time with the real model (`deepseek-v4.1-flash`). In each, three lines were walked, two of them to the end, and the first two rounds were filled in more widely.
+- **Rules are real.** How the walker moves, when nodes appear and what a reaction triggers run the same rule code as the server, in the browser.
+- **Text you type is not read by any model.** Nodes beyond the recording are marked as the end of the sample data.
+
+## Quick Start
+
+Requires **Node.js 20** or later and an API key for an OpenAI-compatible model with tool calling.
 
 ```bash
+git clone https://github.com/fsiaonma/elpis-careermap.git
+cd elpis-careermap
 npm install
+
 cp config/config.local.example.js config/config.local.js
-# put your apiKey in config.local.js
-npm run build      # compile the backend and the frontend
-npm start          # http://localhost:8033
+# put your apiKey in config/config.local.js
+
+npm run build && npm start
+# open http://localhost:8033
 ```
 
-All sandbox content is generated by the model, so a model is required. Without one the page still opens and shared sandboxes can be viewed, but a new simulation cannot be started.
+Everything on the map is generated by the model, so a key is required to start a rehearsal. Without one the page still opens and shared maps can be viewed.
 
-The default model is `deepseek-v4.1-flash` on DashScope. Any OpenAI-compatible endpoint with tool calling works; change it with `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` or `config.local.js`.
+### Configuration
 
-**Waiting time and number of calls.** With the default model one batch of nodes takes roughly 20 to 30 seconds. To avoid that wait on the next click, when the walker stands on a node the roads behind each visible choice are generated in advance (at most 3 at a time), so one step usually costs 2 to 4 model calls. Set `CAREERMAP_PREFETCH=none` to turn this off; every step then waits.
+Settings can go in `config/config.local.js` (ignored by git, overrides `config/config.default.js`) or in environment variables.
 
-The `?id=` in the address bar is the world, so a refresh loses nothing. "Copy share link" gives a read-only link with `view=1`: the visitor can look around and open every node, but cannot walk and never triggers generation.
+| Variable | Required | Default | Purpose |
+|---|---|---|---|
+| `LLM_API_KEY` | Yes | – | API key for the model |
+| `LLM_MODEL` | No | `deepseek-v4.1-flash` | Model name |
+| `LLM_BASE_URL` | No | `https://dashscope.aliyuncs.com/compatible-mode/v1` | Any OpenAI-compatible endpoint with tool calling |
+| `CAREERMAP_PREFETCH` | No | `all` | Set to `none` to stop generating ahead of the walker |
+| `PORT` | No | `8033` | Server port |
 
-## Commands
+**Waiting time and model calls.** With the default model one batch of nodes takes roughly 20 to 30 seconds. To keep the next click instant, the paths behind each visible option are generated ahead of time, up to three at once, so one step usually costs 2 to 4 model calls. `CAREERMAP_PREFETCH=none` saves calls and makes every step wait.
+
+### Commands
 
 | Command | What it does |
 |---|---|
-| `npm start` | Compile the backend and start the server (8033). Run `npm run build` first after frontend changes |
-| `npm run dev` | Development mode with live reload for both sides |
-| `npm run build` | Compile backend and frontend |
-| `npm run test:world` | Assertions for the world rules, the layout and content validation. No model needed |
-| `npm run demo:record` | Record the example data for the live demo into `demo/worlds/` with the real model (needs a running server and a key) |
-| `npm run demo:build` | Build the live demo as static files into `docs/demo/`; `npm run demo:dev` previews it locally, `npm run demo:shots` retakes the screenshots used by the website |
-| `npm run try:world -- offer 4` | Run one fixed situation against the real model and walk 4 steps, printing the content and the time per step (needs a running server and a key). Without arguments it runs all 7 situations |
+| `npm start` | Compile the backend and start the server. Run `npm run build` first after frontend changes |
+| `npm run dev` | Development mode with reload on change for both sides |
+| `npm run build` | Compile the backend and the frontend |
+| `npm run test:world` | Assertions for the world rules, layout, validation, portrait statistics and the read-only view. No model needed |
+| `npm run try:world -- offer 4` | Run a fixed situation against the real model and walk 4 steps, printing content and timing. Needs a running server and a key |
+| `npm run demo:record` | Record the live demo's example data into `demo/worlds/` with the real model. Needs a running server and a key |
+| `npm run demo:build` | Build the live demo into `docs/demo/`. `npm run demo:dev` previews it, `npm run demo:shots` retakes the website screenshots |
 
-## How it works
+## How It Works
 
-```text
-chat ──▶ POST /api/careermap/chat/stream (SSE)
-           └─ host agent: ask one thing (ask_user) / show an "as I understand you" card (propose_brief) /
-                          summarise the situation and start (start_world) / answer and assess (reply) /
-                          add a road (add_branch) / correct a fact (revise_brief)
+The model writes the content. Code decides everything else.
 
-click ──▶ selects the building and opens its details; no request is made
-go here ▶ POST /api/careermap/world/move      the walker moves; children that are already written appear
-       ─▶ POST /api/careermap/world/expand    the worldbuilder agent writes what follows this node
-            └─ submit_nodes validates: count, look and duration from fixed lists, gain and give-up both present,
-               not all seven dimensions up, one "you may not have thought of" line per node, money and percentages only if you said them, no probability wording;
-               rejected content goes back for a rewrite, twice at most
+```mermaid
+flowchart LR
+    U[What you say] --> H[host agent<br/>asks, sorts out your situation]
+    H --> B[Brief<br/>facts, assumptions, limits]
+    B --> W[worldbuilder agent<br/>writes the choices]
+    W --> V{Validation}
+    V -- rejected, up to 2 rewrites --> W
+    V --> M[Sandbox]
+    M -- you walk to a choice --> S[scenewriter agent<br/>writes the lives]
+    S --> V
+    M -- you react to a life --> R[Rules<br/>pure functions]
+    R --> W
 ```
 
-- World rules are in `app/modules/careermap/careermap.world.ts`, the layout in `careermap.layout.ts`, validation in `careermap.validate.ts`. All are pure functions that never call the model and are covered by `npm run test:world`.
-- The layout is a tree that grows along the two axes of the isometric view: each step advances one column, siblings spread within the column, and roads turn at right angles. Expanding a node may slide neighbouring buildings along their column to make room, but never moves them to another column.
-- Agents, skills and traces use the Elpis runtime. "See what the AI did for this node" in the detail panel shows the raw trace.
-- A world shows at most 60 nodes on the sandbox, and one line is at most 8 steps long.
+**Three agents.** `host` runs the conversation: it asks, builds the brief, answers, adds a path, revises the brief and writes the portrait. `worldbuilder` writes the choices at the point where you stand. `scenewriter` writes the kinds of life behind a choice. All three run on the Elpis agent runtime, and the detail panel can show the raw trace of the run that wrote a node.
 
-## Not included
+**Validation.** Each submission is checked in `careermap.validate.ts` and sent back with the reason when it fails, twice at most:
 
-Resume upload, login, mobile layout, several people editing one world. Boss Zhipin is only linked to through a search URL; nothing is scraped and no API is called.
+- A batch of choices must contain at least one that keeps going and one that adjusts or turns back. Each choice lists gains and costs.
+- A life is one concrete moment in the second person, with a condition starting with "if". It needs at least one change for the better, one for the worse, and one that falls on life, family or body.
+- A batch of lives must contain one where the career goes well and one where it does not.
+- Amounts and percentages are accepted only if you said them. Probability wording is rejected.
 
-## Website and live demo
+**Rules.** `careermap.world.ts` and `careermap.rules.ts` are pure functions that never call the model:
 
-`docs/` is published by GitHub Pages: `docs/index.html` is the website and `docs/demo/` is the live demo.
+| Rule | What it does |
+|---|---|
+| Outside event | From round 2, about four in ten choices get one life caused by something outside. It depends only on the world id and node id, so it is the same when you come back |
+| Crossed limit | A life whose state falls below a limit you stated is marked |
+| Strain | A dimension at its lowest level, or falling twice in a row, forces the next batch to include a choice that repairs it |
+| Refusal | Saying *no* to a life adds a path aimed at what bothered you most |
+| Repetition | A second *stretch* or *no* on the same dimension along one line is pointed out in the conversation |
 
-The live demo uses the same page code as the real app (`app/pages/careermap`) with the backend replaced by a fake one that runs in the browser (`demo/mock-api.js`). The content on the map comes from `demo/worlds/*.json`, rehearsed and recorded with the real model. How the walker moves, when nodes appear and what a reaction triggers run the rules in `careermap.world.ts` directly. There is no model there, so typed text is not read by anything, and nodes beyond the recording are marked as the end of the sample data.
+The layout is a tree along the two axes of the isometric view. Each step advances one column, siblings spread within the column, and expanding a node may slide its neighbours but never moves them to another column.
 
-After changing the page or re-recording the examples, run `npm run demo:build` and commit `docs/`; pushing to `main` publishes it.
+### Reading the map
 
-Design documents are in [`sdd/`](./sdd/) (Chinese).
+| On screen | Meaning |
+|---|---|
+| A building | A choice. Twelve looks, from office and startup garage to school, hospital and station |
+| A small scene | A kind of life behind a choice. Eight settings, from a yard to a night road |
+| Sun, cloud, rain | Whether that life is mostly better, mixed, or mostly harder |
+| Paved road / dirt road | An option you mentioned yourself / one the model inferred |
+| Milestones | Elapsed time on the way to a life; one stone is about half a year |
+| Barrier | What you still lack to get there |
+| Fog | Not reached yet |
+| Faded nodes | The parallel worlds the walker is not in |
+| Coloured ball | Your reaction: green acceptable, yellow a stretch, red no |
+| Red-and-white stakes | This life crosses something you said must not change |
+
+## Project Structure
+
+```text
+app/
+  agents/                 host, worldbuilder, scenewriter
+  prompts/                prompts for the three agents
+  skills/                 tools the agents call: ask_user, start_world, submit_choices, submit_scenes, ...
+  contracts/              shared types: looks, dimensions, limits
+  modules/careermap/      NestJS module (TypeScript)
+    careermap.service.ts      orchestration: conversation turns, generation queue, prefetch
+    careermap.world.ts        world rules: state, reveal, reactions, limits
+    careermap.rules.ts        the five rules above
+    careermap.validate.ts     content validation
+    careermap.layout.ts       tree layout
+    careermap.share.ts        read-only view
+  pages/careermap/        Vue 3 page and the Three.js map engine
+demo/                     live demo entry, in-browser fake backend, recorded worlds
+docs/                     website (index.html) and the built live demo (demo/), published by GitHub Pages
+scripts/                  world tests, model try-outs, demo recording and build
+sdd/                      design documents: spec, plan, tasks (Chinese)
+```
+
+## Limits and Scope
+
+- One line runs for at most 6 rounds. A world shows at most 90 nodes and holds at most 300.
+- The intake asks at most 4 questions before the map is generated.
+- Not included: résumé upload, accounts, a mobile layout, several people editing one world.
+- Job links only open a search on Boss Zhipin. Nothing is scraped and no API is called.
+
+## Website and Live Demo
+
+`docs/` is published by GitHub Pages through `.github/workflows/pages.yml`. `docs/index.html` is the website and `docs/demo/` is the live demo.
+
+The demo uses the page code in `app/pages/careermap` unchanged and replaces the backend with `demo/mock-api.js`, which serves the recorded worlds in `demo/worlds/` and runs `careermap.world.ts` in the browser. After changing the page or re-recording, run `npm run demo:build`, commit `docs/` and push to `main`.
+
+## Built on Elpis
+
+Careermap is an application repository. Agents, skills, traces, module loading, the server and the frontend build come from [Elpis](https://github.com/fsiaonma/elpis), the NestJS + Vue framework underneath.
