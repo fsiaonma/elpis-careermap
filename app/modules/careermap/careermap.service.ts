@@ -1,8 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
-import { ConfigService, LangGraphOrchestratorService } from '@fsiaonma/elpis/nest';
-import { createRequire } from 'module';
-import * as path from 'path';
+import { ConfigService, LangGraphOrchestratorService, TraceService } from '@fsiaonma/elpis/nest';
 import type { ChatMessage, Dim, World, WorldNode } from '../../contracts/careermap.types';
 import { DIMS, DURATIONS, WORLD_LIMITS, WORLD_VERSION } from '../../contracts/careermap.types';
 import { PORTRAIT_MIN, picks, reactions, signals, tally } from './careermap.portrait';
@@ -41,13 +39,6 @@ const MAX_PARALLEL = 3;
 const MAX_INPUT = 500;
 
 export const NO_MODEL = '还没有接入模型。沙盘上的内容全部由模型生成，请先在 config/config.local.js 里配置 apiKey';
-
-/** 框架没有公开导出 TraceService，按文档里“复用框架内部服务”的做法从 dist 取 */
-const runtimeRequire = createRequire(__filename);
-function traceServiceClass(): unknown {
-  const file = path.resolve(process.cwd(), 'node_modules/@fsiaonma/elpis/dist/ai/trace/trace.service');
-  return runtimeRequire(file).TraceService;
-}
 
 export class WorldError extends Error {
   constructor(
@@ -104,7 +95,7 @@ export class CareermapService {
 
   async loadTrace(runId: string): Promise<unknown> {
     if (!/^[a-f0-9-]{8,64}$/i.test(String(runId || ''))) return null;
-    const trace = this.moduleRef.get(traceServiceClass() as never, { strict: false }) as {
+    const trace = this.moduleRef.get(TraceService, { strict: false }) as {
       load(id: string): Promise<unknown>;
     };
     return trace.load(runId);

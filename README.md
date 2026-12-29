@@ -14,6 +14,23 @@
 
 </div>
 
+## Elpis 3.0.0 · Project a read-only career map
+
+World state → public projection → read-only map
+
+Use one placed node, a hidden branch and a private conversation. Use a separate share ID. Hide unplaced branches and private conversations. Review generated text before sharing.
+
+[`careermap.share`](https://fsiaonma.github.io/elpis-careermap/site/business.html) · [Rules](sdd/elpis-3/business.md) · [Implementation](app/modules/careermap/careermap.share.ts) · [Replay](scripts/business/replay.cjs)
+
+From the repository root with Node.js 22.12+ and `@fsiaonma/elpis@3.0.0`, run the following checks. The replay uses synthetic data and a fixed model. It covers denial and answer correction. Production access and model quality need separate verification.
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## Overview
 
 Careermap (职途) is a career sandbox built on [Elpis](https://github.com/fsiaonma/elpis) (NestJS + Vue 3) and Three.js.
