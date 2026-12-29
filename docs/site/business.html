@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careermap · 生成只读职业地图 · Elpis 3.0.0</title>
+  <style>
+    *{box-sizing:border-box}
+    body{--accent:#52d9b6;margin:0;color:#eef4ff;background:radial-gradient(ellipse at 92% 0%,#1a2b43,transparent 46%),#09101b;font:16px/1.65 system-ui,sans-serif}
+    main{width:min(90%,1000px);margin:auto;padding:28px 0 60px;overflow-wrap:anywhere}
+    nav,footer{display:flex;gap:12px 26px;align-items:center;flex-wrap:wrap}
+    nav{justify-content:space-between;border-bottom:1px solid #ffffff26;padding-bottom:20px}
+    nav a:first-child{color:white;font-weight:700;font-size:18px}
+    a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+    a:focus-visible{outline:3px solid white;outline-offset:4px}
+    h1{font-size:clamp(30px,5vw,64px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}
+    h2{font-size:18px;margin:0;color:var(--accent)}
+    h1 small{font-size:.52em;display:block;color:#c4d5eb;letter-spacing:-.02em;line-height:1.4;margin-top:10px}
+    .key{font:15px ui-monospace,monospace;color:var(--accent);margin:54px 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;margin:32px 0}
+    section,pre{padding:clamp(16px,3vw,26px);background:#101d2f;border-radius:14px;border:1px solid #ffffff21}
+    p{margin:14px 0 0}
+    [lang=en]:is(p,span){color:#b9cbe1}
+    pre{white-space:pre-wrap;font:14px/1.8 ui-monospace,monospace;color:#c4e0ff}
+    footer{border-top:1px solid #ffffff26;padding-top:28px;margin-top:34px}
+  </style>
+</head>
+<body><main>
+  <nav><a href="../index.html">← Careermap</a><a href="../demo/?s=sdemo-offer">打开示例 · Open example ↗</a></nav>
+  <div class="key">Elpis 3.0.0 &nbsp; / &nbsp; careermap.share</div>
+  <h1>生成只读职业地图<small lang="en">Project a read-only career map</small></h1>
+  <p>世界状态 → 分享投影 → 只读地图<br><span lang="en">World state → public projection → read-only map</span></p>
+  <div class="grid">
+    <section><h2>01 &nbsp; 合成输入 · Input</h2><p>构造一个已定位节点、一条隐藏分支和私有对话。</p><p lang="en">Use one placed node, a hidden branch and a private conversation.</p></section>
+    <section><h2>02 &nbsp; 业务规则 · Rule</h2><p>分享视图使用独立编号，仅保留已定位节点，过滤隐藏分支和私有对话。分享前仍要检查生成文字。</p><p lang="en">Use a separate share ID. Hide unplaced branches and private conversations. Review generated text before sharing.</p></section>
+  </div>
+  <h2>03 &nbsp; 预期字段 · Expected fields</h2>
+  <pre>{
+  "id": "public-map",
+  "readonly": true,
+  "nodes": 1,
+  "children": 0
+}</pre>
+  <h2>04 &nbsp; 本地复验 · Run locally</h2>
+  <p>在仓库根目录使用 Node.js 22.12+。固定模型回放拒绝、错误回答和修复。静态页面不连接业务后端。</p>
+  <p lang="en">Use Node.js 22.12+ at the repository root. A fixed model replays denial, an incorrect answer and a correction. This page runs no backend.</p>
+  <pre>npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business</pre>
+  <footer>
+    <a href="https://github.com/fsiaonma/elpis-careermap/blob/main/app/modules/careermap/careermap.share.ts">shareView ↗</a>
+    <a href="https://github.com/fsiaonma/elpis-careermap/blob/main/sdd/elpis-3/business.md">规则 · Rules</a>
+    <a href="https://github.com/fsiaonma/elpis-careermap/blob/main/scripts/business/replay.cjs">回放 · Replay</a>
+    <a href="https://fsiaonma.github.io/elpis/harness-lab/">Elpis Harness</a>
+  </footer>
+</main></body></html>

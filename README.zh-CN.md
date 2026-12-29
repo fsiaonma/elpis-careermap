@@ -14,6 +14,23 @@
 
 </div>
 
+## Elpis 3.0.0 · 生成只读职业地图
+
+世界状态 → 分享投影 → 只读地图
+
+构造一个已定位节点、一条隐藏分支和私有对话。分享视图使用独立编号，仅保留已定位节点，过滤隐藏分支和私有对话。分享前仍要检查生成文字。
+
+[`careermap.share`](https://fsiaonma.github.io/elpis-careermap/site/business.html) · [业务依据](sdd/elpis-3/business.md) · [业务实现](app/modules/careermap/careermap.share.ts) · [运行回放](scripts/business/replay.cjs)
+
+在本仓库根目录使用 Node.js 22.12+ 和 `@fsiaonma/elpis@3.0.0`。合成数据与固定模型用于验证授权拒绝和回答修复。生产授权和模型质量需要另行验证。
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## 简介
 
 职途 Careermap 是一个职业沙盘，基于 [Elpis](https://github.com/fsiaonma/elpis)（NestJS + Vue 3）和 Three.js 构建。
