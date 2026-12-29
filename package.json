@@ -16,10 +16,11 @@
     "demo:record": "node scripts/record-demo.js",
     "demo:build": "node scripts/build-demo.js",
     "demo:dev": "node scripts/build-demo.js dev",
-    "demo:shots": "node scripts/shoot-demo.js"
+    "demo:shots": "node scripts/shoot-demo.js",
+    "verify:elpis": "node scripts/verify-elpis.cjs"
   },
   "dependencies": {
-    "@fsiaonma/elpis": "2.2.0",
+    "@fsiaonma/elpis": "3.0.0",
     "three": "^0.176.0"
   },
   "devDependencies": {
@@ -33,5 +34,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fsiaonma/elpis-careermap.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
