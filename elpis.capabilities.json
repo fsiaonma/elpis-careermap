@@ -12,6 +12,32 @@
     ],
     "rules": "sdd/elpis-3/business.md",
     "evidence": "sdd/elpis-3/business.md#decision",
-    "verify": "scripts/business/check.cjs"
+    "verify": "scripts/business/check.cjs",
+    "analysis": {
+      "sources": [
+        "app/agents",
+        "app/modules",
+        "app/skills",
+        "app/contracts",
+        "app/prompts"
+      ],
+      "knowledge": [
+        {
+          "category": "business_rule",
+          "title": "生成只读职业地图",
+          "quote": "分享视图使用独立编号，仅保留已定位节点，过滤隐藏分支和私有对话"
+        },
+        {
+          "category": "decision",
+          "title": "限定验收输入",
+          "quote": "只选择 map-01"
+        },
+        {
+          "category": "business_scenario",
+          "title": "对照业务字段",
+          "quote": "assert.deepEqual(actual, expected)"
+        }
+      ]
+    }
   }
 ]
